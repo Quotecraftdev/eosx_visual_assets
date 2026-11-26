@@ -1,6 +1,7 @@
 # ==============================================================
 # File: build.py
-# Version: v0.2.0 | Date: 2026-09-06
+# Version: v0.3.0 | Date: 2026-11-26
+# Change: v0.3.0 - also makes the personas' web pictures (personas.build_portraits).
 # Purpose: Build every app's banner and favicon from the registry
 #          into banners/, lockups/ and favicons/, plus a docs/index.html
 #          contact sheet and docs/catalogue.md. This is the whole
@@ -67,6 +68,9 @@ def build_all(make_png: bool = True) -> list[App]:
     _write(DOCS / "index.html", _contact_sheet(apps))
     _write(DOCS / "catalogue.md", _catalogue(apps))
     print(f"\nBuilt {len(apps)} apps -> banners/  lockups/  favicons/  docs/index.html")
+    from eosx_visual_assets.personas import build_portraits
+    made = build_portraits()
+    print(f"Built {len(made)} persona pictures -> src/eosx_visual_assets/assets/personas/")
     return apps
 
 

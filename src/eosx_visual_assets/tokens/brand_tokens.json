@@ -130,5 +130,15 @@
     "wave_aqua": "#4EC7D9",
     "wave_slate": "#64748B",
     "label": "#8FA3B8"
+  },
+  "personas": {
+    "note": "The group's digital presenters, held once here so every app shows the same picture (Chris, 26-11-2026: \"add one copy to the brand guide for consistwency\"). The master is the approved still; the web sizes are made from it by personas.build_portraits(), never by hand.",
+    "anna": {
+      "name": "Anna",
+      "label": "Digital guide",
+      "master": "assets/personas/anna/anna_master.png",
+      "portrait": "assets/personas/anna/anna_portrait.jpg",
+      "face": "assets/personas/anna/anna_face.jpg"
+    }
   }
 }

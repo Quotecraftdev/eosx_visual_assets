@@ -3,6 +3,20 @@
 All notable changes to `eosx-visual-assets` are documented here. The format
 follows Keep a Changelog; versions track the design tokens and template API.
 
+## [0.7.0] — 2026-11-26
+
+### Added — Anna's portrait, held once for every app
+- `personas.anna` in `brand_tokens.json`: **Anna**, label **Digital guide** - the disclosure her videos carry.
+  Chris, 26-11-2026: "add one copy to the brand guide for consistwency". Every app shows the same picture.
+- `assets/personas/anna/anna_master.png`: the approved still (`Virtual Assistant\Anna\Anna Headshot.png`,
+  byte for byte), never edited.
+- `personas.py`: `build_portraits()` makes the web sizes from the master - `anna_portrait.jpg` 480 x 720 (2:3,
+  head and shoulders, for the framed picture) and `anna_face.jpg` 192 x 192 (square, for the small frame beside
+  an Ask box); `portrait_file(slug, kind)` finds them in the installed package. `python -m eosx_visual_assets.build`
+  runs it; the shipped sizes are its output (a test checks byte for byte).
+- Package data now carries `assets/personas/*/*`; `test_installed_package` proves an installed copy has all three
+  files. 130 tests pass.
+
 ## [0.6.0] — 2026-11-18
 
 ### Added — The OSX, the one Energy OSX app

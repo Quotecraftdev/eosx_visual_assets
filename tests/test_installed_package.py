@@ -1,8 +1,8 @@
 # ==============================================================
 # File: test_installed_package.py
-# Version: v1.0.1 | Date: 2026-11-18
-# Change: osx (Energy OSX Platform) added to the expected apps.
-# Previous: v1.0.0 | 2026-10-04
+# Version: v1.1.0 | Date: 2026-11-26
+# Change: Anna's pictures travel with the installed package (0.7.0).
+# Previous: v1.0.1 | 2026-11-18 | osx added to the expected apps.
 # Purpose: Prove the package works the way a consumer uses it -
 #          installed, with this repository nowhere on sys.path.
 #
@@ -127,3 +127,25 @@ def test_console_script_is_installed(installed_python: Path) -> None:
         "eosx-assets-build.exe" if sys.platform == "win32" else "eosx-assets-build"
     )
     assert script.exists(), f"console script missing from the install: {script}"
+
+
+@pytest.mark.slow
+def test_installed_package_carries_the_persona_pictures(installed_python: Path, tmp_path: Path) -> None:
+    """Anna's master and web sizes must be inside the installed package, not left in the checkout."""
+    code = (
+        "import json;"
+        "from eosx_visual_assets.personas import PERSONAS, portrait_file;"
+        "f = lambda k: portrait_file('anna', k);"
+        "out = {k: [str(f(k)), f(k).is_file(), len(f(k).read_bytes()) if f(k).is_file() else 0]"
+        " for k in ('master', 'portrait', 'face')};"
+        "print(json.dumps({'label': PERSONAS['anna']['label'], 'files': out}))"
+    )
+    result = _run_installed(installed_python, code, tmp_path)
+    assert result.returncode == 0, (
+        "the persona pictures do not load from the installed package: " + result.stderr
+    )
+    info = json.loads(result.stdout)
+    assert info["label"] == "Digital guide"
+    for kind, (path, exists, size) in info["files"].items():
+        assert exists and size > 0, f"{kind} missing from the installed package: {path}"
+        assert "site-packages" in path, f"{kind} read from the source tree, not the install: {path}"
