@@ -3,6 +3,23 @@
 All notable changes to `eosx-visual-assets` are documented here. The format
 follows Keep a Changelog; versions track the design tokens and template API.
 
+## [0.8.0] — 2026-11-28
+
+### Added — the Energy OSX logo on its own
+- `lockups/lockup_energyosx.svg` and `.png`: the platform lockup - the same dark card, wave mark and Energy OSX
+  wordmark as every product lockup, with no product line and the wordmark centred on the wave. Chris, 28-11-2026,
+  asking for "just the Energy OSX logo": the library had a lockup for every product but none for Energy OSX alone.
+  `lockup.build_platform_lockup_svg()`; `python -m eosx_visual_assets.build` writes it.
+- The PNG (1378 x 438, transparent corners) was rasterised from the generated SVG by Edge with the bundled
+  `Manrope.ttf` loaded and checked ("Manrope loaded"), because cairosvg's Cairo library is not on the build
+  machine. The banners were NOT rebuilt here: this machine's Pillow 12 measures text a few pixels differently,
+  which would move every banner's product name - a separate issue, not part of this release.
+
+### Removed
+- `logos/energyosx_logo.png`, the cross mark: defunct (Chris, 28-11-2026: "The old cross one is defunct";
+  KB_GROUP 7.4). The wave in a circle (`logos/energyosx_icon_dark_1024.png`) is the favicon (Chris: "The circle is
+  favicon").
+
 ## [0.7.0] — 2026-11-26
 
 ### Added — Anna's portrait, held once for every app

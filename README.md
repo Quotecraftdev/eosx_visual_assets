@@ -13,7 +13,8 @@ src/eosx_visual_assets/tokens/
                ships with an install; raw-file consumers read it from
                that path on GitHub.
 brand/         brand PDF, colour/logo/UI reference sheets, wallpaper
-logos/         Energy OSX wordmark, icon, and product logo lockups (SVG + PNG)
+logos/         the Energy OSX favicon (wave in a circle) and the Pricing logo; the Energy OSX logo
+               on its own is lockups/lockup_energyosx (generated)
 banners/       generated app banners  (banner_<slug>.svg / .png)
 favicons/      generated app favicons (favicon_<slug>.svg / _<size>.png)
 docs/          index.html contact sheet + catalogue.md

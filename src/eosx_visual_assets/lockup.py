@@ -1,6 +1,6 @@
 # ==============================================================
 # File: lockup.py
-# Version: v0.1.0 | Date: 2026-09-06
+# Version: v0.2.0 | Date: 2026-11-28
 # Purpose: The Energy OSX product-lockup template — the small dark
 #          card that signs a product's name above its video, on a
 #          slide, or anywhere the product speaks for itself.
@@ -15,6 +15,12 @@
 #          Geometry lifted from the two lockups already shipped
 #          (Pricing, Professional) so generated lockups sit beside
 #          them without a visible seam. Closes W34.
+#
+#          v0.2.0 (28-11-2026): the platform lockup - the same card,
+#          wave mark and wordmark with no product line, the wordmark
+#          centred on the wave. Chris asked for "just the Energy OSX
+#          logo" (KB_GROUP 7.4: the cross logo is defunct; the circle
+#          is the favicon). Generated, never drawn by hand.
 # ==============================================================
 
 from __future__ import annotations
@@ -45,6 +51,10 @@ LABEL_X, LABEL_SIZE, LABEL_LS, LABEL_BASELINE = 255, 14.5, 3.2, 144
 LABEL_RIGHT_EDGE = W - 40          # the label must not run to the card edge
 LABEL_LS_MIN = 1.2                 # tighten tracking before shrinking type
 LABEL_SIZE_MIN = 11.5
+# The platform lockup has no label, so the wordmark is centred on the wave
+# mark (its arc's centre is y 105): the cap height of Manrope at 58px is
+# about 41px, so a baseline of 125 sets the caps across the arc's middle.
+WORD_BASELINE_SOLO = 125
 
 
 def _fit_label(label: str) -> tuple[float, float]:
@@ -111,4 +121,34 @@ font-weight="600" letter-spacing="{label_ls:g}" fill="{T.LOCKUP_LABEL}">{label}<
 '''
 
 
-__all__ = ["build_lockup_svg", "W", "H"]
+def build_platform_lockup_svg() -> str:
+    """Return the platform lockup: the card, the wave mark and the
+    Energy OSX wordmark - no product line. The same geometry and tokens
+    as every product lockup, so it sits beside them without a seam."""
+    accent = T.LOCKUP_WAVE_ACCENT
+    wave_colours = (accent, T.LOCKUP_WAVE_AQUA, T.LOCKUP_WAVE_SLATE)
+    waves = "\n    ".join(
+        f'<path d="{d}" stroke="{c}" stroke-width="{WAVE_SW}"/>'
+        for d, c in zip(WAVES, wave_colours)
+    )
+    hd = T.FONT_STACK_HEADING
+    card_w = W - CARD_INSET * 2
+    card_h = H - CARD_INSET * 2
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Energy OSX logo">
+  <title>Energy OSX logo</title>
+  <desc>Dark navy lockup: a white open arc with three flowing waves in teal, aqua and slate, and the Energy OS wordmark with a teal X.</desc>
+
+  <rect x="{CARD_INSET}" y="{CARD_INSET}" width="{card_w:g}" height="{card_h:g}" rx="{RX}" fill="{T.LOCKUP_CARD_FILL}" stroke="{T.LOCKUP_CARD_STROKE}" stroke-width="{CARD_STROKE_W}"/>
+
+  <g fill="none" stroke-linecap="round">
+    <path d="{ARC}" stroke="{T.WHITE}" stroke-width="{ARC_SW}"/>
+    {waves}
+  </g>
+
+  <text x="{TEXT_X}" y="{WORD_BASELINE_SOLO}" font-family='{hd}' font-size="{WORD_SIZE}" font-weight="800" letter-spacing="{WORD_LS}"><tspan fill="{T.WHITE}">Energy OS</tspan><tspan fill="{accent}">X</tspan></text>
+</svg>
+'''
+
+
+__all__ = ["build_lockup_svg", "build_platform_lockup_svg", "W", "H"]

@@ -1,7 +1,8 @@
 # ==============================================================
 # File: build.py
-# Version: v0.3.0 | Date: 2026-11-26
-# Change: v0.3.0 - also makes the personas' web pictures (personas.build_portraits).
+# Version: v0.4.0 | Date: 2026-11-28
+# Change: v0.4.0 - also makes the platform lockup, lockups/lockup_energyosx (Energy OSX alone).
+#         v0.3.0 - also makes the personas' web pictures (personas.build_portraits).
 # Purpose: Build every app's banner and favicon from the registry
 #          into banners/, lockups/ and favicons/, plus a docs/index.html
 #          contact sheet and docs/catalogue.md. This is the whole
@@ -19,7 +20,7 @@ from eosx_visual_assets import __version__
 from eosx_visual_assets.apps import App, ordered_apps
 from eosx_visual_assets.banner import build_banner_svg
 from eosx_visual_assets.favicon import FAVICON_PNG_SIZES, build_favicon_svg
-from eosx_visual_assets.lockup import build_lockup_svg
+from eosx_visual_assets.lockup import build_lockup_svg, build_platform_lockup_svg
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 BANNERS = REPO_ROOT / "banners"
@@ -64,6 +65,13 @@ def build_all(make_png: bool = True) -> list[App]:
 
         flag = "  (draft punch line)" if app.tagline_draft else ""
         print(f"  + {app.slug:<11} {app.name}{flag}")
+
+    # The platform lockup: Energy OSX alone, no product (v0.8.0).
+    platform_svg = build_platform_lockup_svg()
+    _write(LOCKUPS / "lockup_energyosx.svg", platform_svg)
+    if png:
+        png(platform_svg, LOCKUPS / "lockup_energyosx.png", width=LOCKUP_PNG_WIDTH)
+    print("  + energyosx   Energy OSX (platform lockup, no product)")
 
     _write(DOCS / "index.html", _contact_sheet(apps))
     _write(DOCS / "catalogue.md", _catalogue(apps))
